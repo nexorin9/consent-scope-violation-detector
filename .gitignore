@@ -1,0 +1,52 @@
+# Environment
+.env
+.venv/
+venv/
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules/
+dist/
+build/
+.npm/
+.yarn/
+
+# Logs
+logs/
+*.log
+
+# Temporary
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+score.json
+data/*.json
+data/*.yaml
+!data/sample_consent_forms.json
+!data/sample_orders.json
+!data/consent_templates.yaml

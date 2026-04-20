@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知情同意书合规范围检测报告</title>
+  <style>
+    /* ===== 全局样式 ===== */
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1557b0;
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text-main: #202124;
+      --text-secondary: #5f6368;
+      --border: #e0e4e8;
+      --high-color: #d93025;
+      --high-bg: #fce8e6;
+      --medium-color: #ea8600;
+      --medium-bg: #fef7e0;
+      --low-color: #1e8e3e;
+      --low-bg: #e6f4ea;
+      --table-header: #f1f3f4;
+      --shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.15);
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ===== 头部 ===== */
+    .report-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .report-header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .report-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .report-meta span { display: flex; align-items: center; gap: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ===== 汇总卡片 ===== */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: var(--shadow-hover); }
+    .card-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .card-value {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .card-sub { font-size: 12px; color: var(--text-secondary); }
+    .card.high .card-value { color: var(--high-color); }
+    .card.medium .card-value { color: var(--medium-color); }
+    .card.low .card-value { color: var(--low-color); }
+    .card.total .card-value { color: var(--primary); }
+    .card.high { border-left: 4px solid var(--high-color); }
+    .card.medium { border-left: 4px solid var(--medium-color); }
+    .card.low { border-left: 4px solid var(--low-color); }
+    .card.total { border-left: 4px solid var(--primary); }
+
+    /* ===== 标签筛选 ===== */
+    .filter-bar {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .filter-btn {
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-main);
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .filter-btn.high.active { background: var(--high-color); border-color: var(--high-color); }
+    .filter-btn.medium.active { background: var(--medium-color); border-color: var(--medium-color); }
+    .filter-btn.low.active { background: var(--low-color); border-color: var(--low-color); }
+    .search-box {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-box input {
+      padding: 6px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-box input::placeholder { color: #aaa; }
+
+    /* ===== 图表区 ===== */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 768px) {
+      .charts-row { grid-template-columns: 1fr; }
+    }
+    .chart-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chart-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--primary);
+    }
+    /* 纯CSS柱状图 */
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; }
+    .bar-label { font-size: 12px; color: var(--text-secondary); width: 70px; flex-shrink: 0; text-align: right; }
+    .bar-track {
+      flex: 1;
+      height: 22px;
+      background: var(--table-header);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+    }
+    .bar-fill.high { background: var(--high-color); }
+    .bar-fill.medium { background: var(--medium-color); }
+    .bar-fill.low { background: var(--low-color); }
+    .bar-fill.total { background: var(--primary); }
+    .bar-value {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+    }
+    /* 饼图（纯CSS） */
+    .pie-chart-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .pie-chart {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--high-color) 0deg,
+        var(--high-color) calc(var(--high-pct) * 3.6deg),
+        var(--medium-color) calc(var(--high-pct) * 3.6deg),
+        var(--medium-color) calc(calc(var(--high-pct) + var(--medium-pct)) * 3.6deg),
+        var(--low-color) calc(calc(var(--high-pct) + var(--medium-pct)) * 3.6deg),
+        var(--low-color) calc(calc(var(--high-pct) + var(--medium-pct) + var(--low-pct)) * 3.6deg),
+        var(--border) calc(calc(var(--high-pct) + var(--medium-pct) + var(--low-pct)) * 3.6deg)
+      );
+      position: relative;
+      flex-shrink: 0;
+    }
+    .pie-chart::after {
+      content: "";
+      position: absolute;
+      top: 30px; left: 30px;
+      width: 60px; height: 60px;
+      background: var(--card-bg);
+      border-radius: 50%;
+    }
+    .pie-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-dot.high { background: var(--high-color); }
+    .legend-dot.medium { background: var(--medium-color); }
+    .legend-dot.low { background: var(--low-color); }
+
+    /* ===== 时间线 ===== */
+    .timeline-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--table-header);
+      border-left: 3px solid var(--border);
+    }
+    .timeline-item.high { border-left-color: var(--high-color); }
+    .timeline-item.medium { border-left-color: var(--medium-color); }
+    .timeline-item.low { border-left-color: var(--low-color); }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -24px; top: 14px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--primary);
+    }
+    .timeline-item.high::before { border-color: var(--high-color); }
+    .timeline-item.medium::before { border-color: var(--medium-color); }
+    .timeline-item.low::before { border-color: var(--low-color); }
+    .timeline-time {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+    .timeline-content {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .timeline-severity {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+    }
+    .timeline-severity.high { background: var(--high-bg); color: var(--high-color); }
+    .timeline-severity.medium { background: var(--medium-bg); color: var(--medium-color); }
+    .timeline-severity.low { background: var(--low-bg); color: var(--low-color); }
+
+    /* ===== 违规详情表格 ===== */
+    .table-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .table-wrapper { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      background: var(--table-header);
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      position: relative;
+    }
+    thead th:hover { background: #e8eaed; }
+    thead th::after {
+      content: "↕";
+      position: absolute;
+      right: 6px;
+      font-size: 10px;
+      opacity: 0.5;
+    }
+    thead th.sort-asc::after { content: "↑"; opacity: 1; }
+    thead th.sort-desc::after { content: "↓"; opacity: 1; }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    tbody tr:hover { background: #f8f9fa; }
+    tbody td {
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    .severity-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .severity-badge.high { background: var(--high-bg); color: var(--high-color); }
+    .severity-badge.medium { background: var(--medium-bg); color: var(--medium-color); }
+    .severity-badge.low { background: var(--low-bg); color: var(--low-color); }
+    .type-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      background: #e8f0fe;
+      color: var(--primary);
+    }
+    .violation-desc { max-width: 300px; }
+    .evidence-link {
+      font-size: 11px;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .hidden-row { display: none; }
+
+    /* ===== 整改建议 ===== */
+    .suggestions-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .suggestion-item {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--border);
+    }
+    .suggestion-item.high { border-left-color: var(--high-color); background: var(--high-bg); }
+    .suggestion-item.medium { border-left-color: var(--medium-color); background: var(--medium-bg); }
+    .suggestion-item.low { border-left-color: var(--low-color); background: var(--low-bg); }
+    .suggestion-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .suggestion-title { font-size: 13px; font-weight: 600; }
+    .suggestion-body { font-size: 12px; color: var(--text-secondary); }
+    .suggestion-dept { font-size: 11px; color: var(--primary); margin-top: 4px; }
+
+    /* ===== 页脚 ===== */
+    .report-footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    /* ===== 打印样式 ===== */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { max-width: 100%; }
+      .card, .chart-card, .table-section, .timeline-section, .suggestions-section, .filter-bar {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+      }
+      .filter-bar { display: none; }
+      .hidden-row { display: none; }
+      .btn { display: none; }
+      .timeline-item { break-inside: avoid; }
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .report-header h1 { font-size: 18px; }
+      .card-value { font-size: 26px; }
+      .search-box { margin-left: 0; width: 100%; }
+      .pie-chart-wrap { flex-direction: column; }
+      table { font-size: 11px; }
+      thead th, tbody td { padding: 7px 8px; }
+    }
+
+    /* ===== 无数据提示 ===== */
+    .no-data {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+    .no-data-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 报告头部 -->
+    <header class="report-header">
+      <h1>🛡️ 知情同意书合规范围检测报告</h1>
+      <div class="report-meta">
+        <span>📅 生成时间：<strong id="report-date">—</strong></span>
+        <span>🏥 同意书：<strong id="consent-count">—</strong> 份</span>
+        <span>📋 医嘱：<strong id="order-count">—</strong> 条</span>
+        <span>⚙️ 规则数：<strong id="rule-count">—</strong></span>
+        <span class="badge" id="engine-version">—</span>
+      </div>
+    </header>
+
+    <!-- 汇总卡片 -->
+    <section class="summary-cards" id="summary-cards">
+      <div class="card total">
+        <div class="card-label">违规总数</div>
+        <div class="card-value" id="total-violations">—</div>
+        <div class="card-sub">涉及 <span id="patient-count">0</span> 名患者</div>
+      </div>
+      <div class="card high">
+        <div class="card-label">🔴 高危违规</div>
+        <div class="card-value" id="high-count">—</div>
+        <div class="card-sub">需立即处理</div>
+      </div>
+      <div class="card medium">
+        <div class="card-label">🟡 中危违规</div>
+        <div class="card-value" id="medium-count">—</div>
+        <div class="card-sub">需人工核实</div>
+      </div>
+      <div class="card low">
+        <div class="card-label">🟢 低危违规</div>
+        <div class="card-value" id="low-count">—</div>
+        <div class="card-sub">建议关注</div>
+      </div>
+    </section>
+
+    <!-- 标签筛选 + 搜索 -->
+    <div class="filter-bar" id="filter-bar">
+      <span class="filter-label">筛选：</span>
+      <button class="filter-btn active" data-filter="all" onclick="filterTable('all')">全部</button>
+      <button class="filter-btn high" data-filter="high" onclick="filterTable('high')">高危</button>
+      <button class="filter-btn medium" data-filter="medium" onclick="filterTable('medium')">中危</button>
+      <button class="filter-btn low" data-filter="low" onclick="filterTable('low')">低危</button>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜索患者姓名 / 科室 / 描述…" oninput="searchTable()">
+      </div>
+    </div>
+
+    <!-- 图表区 -->
+    <section class="charts-row">
+      <!-- 科室分布柱状图 -->
+      <div class="chart-card">
+        <div class="chart-title">科室违规分布</div>
+        <div class="bar-chart" id="dept-chart">
+          <div class="no-data">暂无数据</div>
+        </div>
+      </div>
+      <!-- 严重程度饼图 -->
+      <div class="chart-card">
+        <div class="chart-title">严重程度占比</div>
+        <div class="pie-chart-wrap">
+          <div class="pie-chart" id="pie-chart"
+               style="--high-pct: 0; --medium-pct: 0; --low-pct: 0;"></div>
+          <div class="pie-legend" id="pie-legend">
+            <div class="legend-item"><span class="legend-dot high"></span>高危 <span id="legend-high">0</span>条</div>
+            <div class="legend-item"><span class="legend-dot medium"></span>中危 <span id="legend-medium">0</span>条</div>
+            <div class="legend-item"><span class="legend-dot low"></span>低危 <span id="legend-low">0</span>条</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 时间线视图 -->
+    <section class="timeline-section">
+      <div class="chart-title">违规时间线</div>
+      <div class="timeline" id="timeline">
+        <div class="no-data">暂无数据</div>
+      </div>
+    </section>
+
+    <!-- 违规详情表格 -->
+    <section class="table-section">
+      <div class="chart-title">违规详情清单</div>
+      <div class="table-wrapper">
+        <table id="violation-table">
+          <thead>
+            <tr>
+              <th onclick="sortTable(0)">严重程度</th>
+              <th onclick="sortTable(1)">患者姓名</th>
+              <th onclick="sortTable(2)">科室</th>
+              <th onclick="sortTable(3)">违规类型</th>
+              <th onclick="sortTable(4)">描述</th>
+              <th onclick="sortTable(5)">建议处理</th>
+            </tr>
+          </thead>
+          <tbody id="violation-tbody">
+            <tr class="no-data-row"><td colspan="6" class="no-data">暂无数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 整改建议 -->
+    <section class="suggestions-section">
+      <div class="chart-title">整改建议</div>
+      <div id="suggestions-list">
+        <div class="no-data">暂无数据</div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="report-footer">
+      由 <strong>consent-scope-violation-detector</strong> 自动生成 · 仅供参考，以实际核实为准
+    </footer>
+  </div>
+
+  <script>
+    // ===== 数据注入点 =====
+    // 外部通过 setReportData(data) 注入 DetectionResult JSON 对象
+
+    let reportData = null;
+    let currentFilter = 'all';
+    let currentSortCol = -1;
+    let currentSortDir = 'asc';
+    let searchTerm = '';
+
+    /**
+     * 外部调用：注入检测结果数据，渲染全报告
+     * @param {object} data — DetectionResult
+     */
+    function setReportData(data) {
+      reportData = data;
+      renderAll();
+    }
+
+    function renderAll() {
+      if (!reportData) return;
+      const d = reportData;
+      const sum = d.summary || {};
+
+      // 头部元数据
+      document.getElementById('report-date').textContent =
+        sum.detection_time || d.metadata?.detected_at || '—';
+      document.getElementById('consent-count').textContent =
+        d.metadata?.consent_forms_count ?? '—';
+      document.getElementById('order-count').textContent =
+        d.metadata?.orders_count ?? '—';
+      document.getElementById('rule-count').textContent =
+        d.metadata?.rules_count ?? '—';
+      document.getElementById('engine-version').textContent =
+        'v' + (d.metadata?.engine_version || '1.0');
+
+      // 汇总卡片
+      document.getElementById('total-violations').textContent = sum.total_violations ?? 0;
+      document.getElementById('high-count').textContent = sum.high_severity_count ?? 0;
+      document.getElementById('medium-count').textContent = sum.medium_severity_count ?? 0;
+      document.getElementById('low-count').textContent = sum.low_severity_count ?? 0;
+      document.getElementById('patient-count').textContent =
+        sum.patients_affected ?? (d.patients?.length ?? 0);
+
+      renderDeptChart(d.departments || []);
+      renderPieChart(sum);
+      renderTimeline(d.violations || []);
+      renderTable(d.violations || []);
+      renderSuggestions(d.suggestions || []);
+    }
+
+    // ===== 科室柱状图 =====
+    function renderDeptChart(departments) {
+      const el = document.getElementById('dept-chart');
+      if (!departments.length) {
+        el.innerHTML = '<div class="no-data">暂无数据</div>'; return;
+      }
+      const maxCount = Math.max(...departments.map(d => d.violations?.length ?? 0), 1);
+      el.innerHTML = departments.map(dept => {
+        const count = dept.violations?.length ?? 0;
+        const pct = (count / maxCount * 100).toFixed(1);
+        const highCount = (dept.violations || []).filter(v => v.severity === 'high').length;
+        const barClass = highCount > 0 ? 'high' : (count > 0 ? 'medium' : 'total');
+        return `<div class="bar-row">
+          <span class="bar-label">${escHtml(dept.department)}</span>
+          <div class="bar-track">
+            <div class="bar-fill ${barClass}" style="width:${pct}%">
+              <span class="bar-value">${count}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ===== 饼图 =====
+    function renderPieChart(sum) {
+      const total = sum.total_violations || 1;
+      const high = sum.high_severity_count || 0;
+      const medium = sum.medium_severity_count || 0;
+      const low = sum.low_severity_count || 0;
+      const hp = (high / total * 100).toFixed(1);
+      const mp = (medium / total * 100).toFixed(1);
+      const lp = (low / total * 100).toFixed(1);
+      const pie = document.getElementById('pie-chart');
+      pie.style.setProperty('--high-pct', hp);
+      pie.style.setProperty('--medium-pct', mp);
+      pie.style.setProperty('--low-pct', lp);
+      document.getElementById('legend-high').textContent = high;
+      document.getElementById('legend-medium').textContent = medium;
+      document.getElementById('legend-low').textContent = low;
+    }
+
+    // ===== 时间线 =====
+    function renderTimeline(violations) {
+      const el = document.getElementById('timeline');
+      if (!violations.length) {
+        el.innerHTML = '<div class="no-data">暂无数据</div>'; return;
+      }
+      const sorted = [...violations]
+        .sort((a, b) => (a.detected_at || '').localeCompare(b.detected_at || ''))
+        .slice(0, 20);
+      el.innerHTML = sorted.map(v => {
+        const sev = v.severity || 'low';
+        const time = v.detected_at ? v.detected_at.replace('T', ' ').slice(0, 16) : '—';
+        return `<div class="timeline-item ${sev}">
+          <div class="timeline-time">${escHtml(time)}</div>
+          <div class="timeline-content">
+            ${escHtml(v.patient_name || v.patient_id || '未知患者')}
+            <span class="timeline-severity ${sev}">${sev.toUpperCase()}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);margin-top:3px">
+            ${escHtml(v.description || '')}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ===== 表格 =====
+    function renderTable(violations) {
+      const tbody = document.getElementById('violation-tbody');
+      if (!violations.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="no-data">暂无数据</td></tr>'; return;
+      }
+      const sevLabel = { high: '🔴 高', medium: '🟡 中', low: '🟢 低' };
+      tbody.innerHTML = violations.map((v, i) => {
+        const sev = v.severity || 'low';
+        return `<tr class="table-row severity-${sev}" data-severity="${sev}"
+                     data-search="${escHtml((v.patient_name||'')+' '+(v.description||''))}">
+          <td><span class="severity-badge ${sev}">${sevLabel[sev] || sev}</span></td>
+          <td>${escHtml(v.patient_name || v.patient_id || '—')}</td>
+          <td>${escHtml(v.department || '—')}</td>
+          <td><span class="type-badge">${escHtml(v.violation_type || '—')}</span></td>
+          <td class="violation-desc">${escHtml(v.description || '—')}</td>
+          <td>${escHtml(v.suggested_action || '—')}</td>
+        </tr>`;
+      }).join('');
+      applyFilters();
+    }
+
+    // ===== 整改建议 =====
+    function renderSuggestions(suggestions) {
+      const el = document.getElementById('suggestions-list');
+      if (!suggestions.length) {
+        el.innerHTML = '<div class="no-data">暂无数据</div>'; return;
+      }
+      const priorityLabel = { high: '🔴 高优先级', medium: '🟡 中优先级', low: '🟢 低优先级' };
+      el.innerHTML = suggestions.map(s => {
+        const pri = s.priority || 'low';
+        return `<div class="suggestion-item ${pri}">
+          <div class="suggestion-header">
+            <span class="severity-badge ${pri}">${priorityLabel[pri] || pri}</span>
+            <span class="suggestion-title">${escHtml(s.description || '—')}</span>
+          </div>
+          <div class="suggestion-body">${escHtml(s.suggested_action || '—')}</div>
+          ${s.target_department ? `<div class="suggestion-dept">📌 责任科室：${escHtml(s.target_department)}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    // ===== 筛选 & 搜索 =====
+    function filterTable(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === filter);
+      });
+      applyFilters();
+    }
+
+    function searchTable() {
+      searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      document.querySelectorAll('.table-row').forEach(row => {
+        const sev = row.dataset.severity || '';
+        const searchStr = row.dataset.search || '';
+        const sevMatch = currentFilter === 'all' || sev === currentFilter;
+        const textMatch = !searchTerm || searchStr.toLowerCase().includes(searchTerm);
+        row.classList.toggle('hidden-row', !(sevMatch && textMatch));
+      });
+    }
+
+    // ===== 排序 =====
+    function sortTable(col) {
+      const dir = (currentSortCol === col && currentSortDir === 'asc') ? 'desc' : 'asc';
+      currentSortCol = col; currentSortDir = dir;
+      const tbody = document.getElementById('violation-tbody');
+      const rows = Array.from(tbody.querySelectorAll('.table-row'));
+      rows.sort((a, b) => {
+        const aTxt = a.cells[col]?.textContent || '';
+        const bTxt = b.cells[col]?.textContent || '';
+        const cmp = aTxt.localeCompare(bTxt, 'zh-CN');
+        return dir === 'asc' ? cmp : -cmp;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+      // 更新表头排序图标
+      document.querySelectorAll('thead th').forEach((th, i) => {
+        th.classList.toggle('sort-asc', i === col && dir === 'asc');
+        th.classList.toggle('sort-desc', i === col && dir === 'desc');
+      });
+    }
+
+    // ===== HTML转义 =====
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ===== 自动尝试从父窗口获取数据（可选） =====
+    // 若报告以 iframe 嵌入，可通过 window.parent 获取注入数据
+    if (window !== window.top && window.parent?.reportData) {
+      setReportData(window.parent.reportData);
+    }
+  </script>
+</body>
+</html>

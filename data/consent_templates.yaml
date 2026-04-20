@@ -1,0 +1,170 @@
+# 知情同意书模板定义
+# 用于同意书解析引擎的规则提取参考
+
+templates:
+
+  # -------------------------------------------------------
+  # 手术知情同意书模板
+  # -------------------------------------------------------
+  - template_id: "TMPL-SURG-001"
+    form_type: "手术知情同意书"
+    description: "通用手术知情同意书模板"
+    item_types:
+      - item_type: "手术"
+        keywords:
+          allowed: ["手术名称", "手术方式", "手术部位", "授权实施"]
+          forbidden: ["禁止", "不得", "除外", "仅限于"]
+          scope_fields: ["body_part", "duration_minutes", "anesthesia_type"]
+        severity_if_violated: "高"
+
+      - item_type: "麻醉"
+        keywords:
+          allowed: ["麻醉方式", "全身麻醉", "硬膜外", "局麻", "授权麻醉"]
+          forbidden: ["禁止", "不得使用"]
+          scope_fields: ["method", "backup_method"]
+        severity_if_violated: "高"
+
+      - item_type: "输血"
+        keywords:
+          allowed: ["备血", "输血", "自体血", "异体血", "血制品"]
+          forbidden: ["禁止输血", "拒绝输血"]
+          scope_fields: ["blood_type", "units"]
+        severity_if_violated: "中"
+
+      - item_type: "有创操作"
+        keywords:
+          allowed: ["置管", "引流", "穿刺", "活检", "授权操作"]
+          forbidden: ["禁止", "不得"]
+          scope_fields: ["location", "duration_days"]
+        severity_if_violated: "中"
+
+    time_constraints:
+      effective_days: 7          # 同意书有效期（天）
+      max_renewal_times: 2       # 最多续签次数
+      warning_before_expiry_hours: 24  # 过期前预警小时数
+
+    required_signatures:
+      - type: "patient"
+        required: true
+      - type: "doctor"
+        required: true
+      - type: "guardian"
+        required: false  # 仅无行为能力患者必须
+
+  # -------------------------------------------------------
+  # 麻醉知情同意书模板
+  # -------------------------------------------------------
+  - template_id: "TMPL-ANES-001"
+    form_type: "麻醉知情同意书"
+    description: "通用麻醉知情同意书模板"
+    item_types:
+      - item_type: "麻醉"
+        keywords:
+          allowed: ["麻醉方式", "全麻", "硬膜外", "神经阻滞", "腰麻", "局麻", "授权"]
+          forbidden: ["禁止", "不得"]
+          scope_fields: ["method", "duration_minutes"]
+        severity_if_violated: "高"
+
+      - item_type: "有创操作"
+        keywords:
+          allowed: ["中心静脉", "动脉穿刺", "气管插管", "置管", "授权"]
+          forbidden: ["禁止", "不得"]
+          scope_fields: ["location", "duration_hours"]
+        severity_if_violated: "中"
+
+    time_constraints:
+      effective_days: 1          # 麻醉同意书当日有效
+      max_renewal_times: 1
+      warning_before_expiry_hours: 2
+
+    required_signatures:
+      - type: "patient"
+        required: true
+      - type: "anesthesiologist"
+        required: true
+
+  # -------------------------------------------------------
+  # 有创操作知情同意书模板
+  # -------------------------------------------------------
+  - template_id: "TMPL-INVAS-001"
+    form_type: "有创操作知情同意书"
+    description: "通用有创操作知情同意书模板（胸腔穿刺/腹腔穿刺/骨髓穿刺/腰椎穿刺）"
+    item_types:
+      - item_type: "有创操作"
+        keywords:
+          allowed: ["穿刺", "操作名称", "操作部位", "引流", "活检", "授权"]
+          forbidden: ["禁止", "不得", "仅限于首次"]
+          scope_fields: ["location", "purpose"]
+        constraints_fields:
+          - field: "max_attempts"
+            type: "integer"
+            description: "允许最大尝试次数"
+        severity_if_violated: "高"
+
+      - item_type: "麻醉"
+        keywords:
+          allowed: ["局部麻醉", "局麻", "利多卡因", "授权"]
+          forbidden: ["禁止全麻", "不得全麻"]
+          scope_fields: ["method"]
+        severity_if_violated: "中"
+
+    time_constraints:
+      effective_days: 3          # 有创操作同意书有效期（天）
+      max_renewal_times: 1
+      warning_before_expiry_hours: 12
+
+    required_signatures:
+      - type: "patient"
+        required: true
+      - type: "doctor"
+        required: true
+
+# -------------------------------------------------------
+# 违规严重程度定义
+# -------------------------------------------------------
+severity_definitions:
+  高:
+    code: "HIGH"
+    description: "直接涉及患者生命安全或重大手术授权，需立即上报医务科"
+    color: "#d32f2f"
+    action_required: "立即停止操作，上报医务科，补签同意书"
+
+  中:
+    code: "MEDIUM"
+    description: "涉及有创操作或用药范围超出，需在24小时内处理"
+    color: "#f57c00"
+    action_required: "24小时内补签或调整医嘱，科室主任知会"
+
+  低:
+    code: "LOW"
+    description: "格式或时间轻微违规，不影响患者安全，需在本次就诊结束前处理"
+    color: "#388e3c"
+    action_required: "本次就诊结束前补充完善病历记录"
+
+# -------------------------------------------------------
+# 违规类型定义
+# -------------------------------------------------------
+violation_types:
+  SCOPE_VIOLATION:
+    description: "操作超出同意书授权范围"
+    severity_default: "高"
+
+  TIME_WINDOW_VIOLATION:
+    description: "操作时间超出同意书有效期"
+    severity_default: "高"
+
+  ROUTE_VIOLATION:
+    description: "给药途径与同意书不符"
+    severity_default: "中"
+
+  DOSAGE_VIOLATION:
+    description: "用药剂量超出同意书授权范围"
+    severity_default: "中"
+
+  MULTI_CONSENT_CONFLICT:
+    description: "同一患者多份同意书之间存在矛盾"
+    severity_default: "中"
+
+  MISSING_CONSENT:
+    description: "未签署对应类型同意书即实施操作"
+    severity_default: "高"

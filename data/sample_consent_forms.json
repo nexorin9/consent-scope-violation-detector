@@ -1,0 +1,1336 @@
+[
+  {
+    "form_id": "CF-SURG-0001",
+    "patient_id": "P000001",
+    "patient_name": "杨静",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "腹腔镜胆囊切除术",
+        "scope": {
+          "body_part": "腹腔镜",
+          "duration_minutes": 180,
+          "anesthesia_type": "全麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "O型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-06T15:43:32.877586",
+    "expiry_time": "2026-04-13T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-06T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-06T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肝胆外科",
+    "doctor_name": "王医生"
+  },
+  {
+    "form_id": "CF-SURG-0002",
+    "patient_id": "P000002",
+    "patient_name": "张芳",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "阑尾切除术",
+        "scope": {
+          "body_part": "开腹",
+          "duration_minutes": 44,
+          "anesthesia_type": "局麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "静脉全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "同型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-11T15:43:32.877586",
+    "expiry_time": "2026-04-18T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-11T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-11T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肝胆外科",
+    "doctor_name": "王医生"
+  },
+  {
+    "form_id": "CF-SURG-0003",
+    "patient_id": "P000003",
+    "patient_name": "刘军",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "甲状腺部分切除术",
+        "scope": {
+          "body_part": "颈部",
+          "duration_minutes": 86,
+          "anesthesia_type": "局麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "同型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-19T15:43:32.877586",
+    "expiry_time": "2026-04-26T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-19T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-19T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肝胆外科",
+    "doctor_name": "王医生"
+  },
+  {
+    "form_id": "CF-SURG-0004",
+    "patient_id": "P000004",
+    "patient_name": "赵秀英",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "腹腔镜胆囊切除术",
+        "scope": {
+          "body_part": "腹腔镜",
+          "duration_minutes": 147,
+          "anesthesia_type": "全麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "O型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-10T15:43:32.877586",
+    "expiry_time": "2026-04-17T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-10T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-10T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "胃肠外科",
+    "doctor_name": "王医生"
+  },
+  {
+    "form_id": "CF-SURG-0005",
+    "patient_id": "P000005",
+    "patient_name": "周敏",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "阑尾切除术",
+        "scope": {
+          "body_part": "开腹",
+          "duration_minutes": 144,
+          "anesthesia_type": "局麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "同型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-03-23T15:43:32.877586",
+    "expiry_time": "2026-03-30T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-03-23T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-03-23T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "甲状腺外科",
+    "doctor_name": "王医生"
+  },
+  {
+    "form_id": "CF-SURG-0006",
+    "patient_id": "P000006",
+    "patient_name": "黄芳",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "甲状腺部分切除术",
+        "scope": {
+          "body_part": "颈部",
+          "duration_minutes": 141,
+          "anesthesia_type": "硬膜外"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "同型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-18T15:43:32.877586",
+    "expiry_time": "2026-04-25T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-18T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-18T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "甲状腺外科",
+    "doctor_name": "张医生"
+  },
+  {
+    "form_id": "CF-SURG-0007",
+    "patient_id": "P000007",
+    "patient_name": "周军",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "腹腔镜胆囊切除术",
+        "scope": {
+          "body_part": "腹腔镜",
+          "duration_minutes": 64,
+          "anesthesia_type": "全麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "O型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-13T15:43:32.877586",
+    "expiry_time": "2026-04-20T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-13T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-13T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肝胆外科",
+    "doctor_name": "张医生"
+  },
+  {
+    "form_id": "CF-SURG-0008",
+    "patient_id": "P000008",
+    "patient_name": "陈秀英",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "阑尾切除术",
+        "scope": {
+          "body_part": "开腹",
+          "duration_minutes": 160,
+          "anesthesia_type": "全麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "同型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-07T15:43:32.877586",
+    "expiry_time": "2026-04-14T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-07T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-07T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "胃肠外科",
+    "doctor_name": "张医生"
+  },
+  {
+    "form_id": "CF-SURG-0009",
+    "patient_id": "P000009",
+    "patient_name": "张磊",
+    "form_type": "手术知情同意书",
+    "consent_items": [
+      {
+        "item_type": "手术",
+        "allowed_action": "甲状腺部分切除术",
+        "scope": {
+          "body_part": "颈部",
+          "duration_minutes": 122,
+          "anesthesia_type": "全麻"
+        },
+        "constraints": {
+          "max_dosage": null,
+          "emergency_only": false
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管全麻",
+          "backup_method": "硬膜外麻醉"
+        },
+        "constraints": {}
+      },
+      {
+        "item_type": "输血",
+        "allowed_action": "术中备血",
+        "scope": {
+          "blood_type": "同型",
+          "units": 2
+        },
+        "constraints": {
+          "autologous_only": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔引流管置入",
+        "scope": {
+          "location": "腹腔",
+          "duration_days": 3
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-03-24T15:43:32.877586",
+    "expiry_time": "2026-03-31T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-03-24T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-03-24T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肝胆外科",
+    "doctor_name": "张医生"
+  },
+  {
+    "form_id": "CF-ANES-0001",
+    "patient_id": "P000010",
+    "patient_name": "杨敏",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "硬膜外麻醉",
+        "scope": {
+          "method": "腰椎L2-3",
+          "duration_minutes": 138
+        },
+        "constraints": {
+          "emergency_conversion": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-13T15:43:32.877586",
+    "expiry_time": "2026-04-14T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-13T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-04-13T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "陈医生"
+  },
+  {
+    "form_id": "CF-ANES-0002",
+    "patient_id": "P000001",
+    "patient_name": "杨静",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管",
+          "duration_minutes": 112
+        },
+        "constraints": {
+          "emergency_conversion": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-15T15:43:32.877586",
+    "expiry_time": "2026-04-16T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-15T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-04-15T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "陈医生"
+  },
+  {
+    "form_id": "CF-ANES-0003",
+    "patient_id": "P000002",
+    "patient_name": "张芳",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "神经阻滞麻醉",
+        "scope": {
+          "method": "臂丛神经",
+          "duration_minutes": 195
+        },
+        "constraints": {
+          "emergency_conversion": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-09T15:43:32.877586",
+    "expiry_time": "2026-04-10T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-09T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-04-09T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "刘医生"
+  },
+  {
+    "form_id": "CF-ANES-0004",
+    "patient_id": "P000003",
+    "patient_name": "刘军",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "硬膜外麻醉",
+        "scope": {
+          "method": "腰椎L2-3",
+          "duration_minutes": 235
+        },
+        "constraints": {
+          "emergency_conversion": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-03-27T15:43:32.877586",
+    "expiry_time": "2026-03-28T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-03-27T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-03-27T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "陈医生"
+  },
+  {
+    "form_id": "CF-ANES-0005",
+    "patient_id": "P000004",
+    "patient_name": "赵秀英",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管",
+          "duration_minutes": 155
+        },
+        "constraints": {
+          "emergency_conversion": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-20T15:43:32.877586",
+    "expiry_time": "2026-04-21T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-20T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-04-20T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "刘医生"
+  },
+  {
+    "form_id": "CF-ANES-0006",
+    "patient_id": "P000005",
+    "patient_name": "周敏",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "神经阻滞麻醉",
+        "scope": {
+          "method": "臂丛神经",
+          "duration_minutes": 227
+        },
+        "constraints": {
+          "emergency_conversion": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-03-22T15:43:32.877586",
+    "expiry_time": "2026-03-23T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-03-22T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-03-22T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "赵医生"
+  },
+  {
+    "form_id": "CF-ANES-0007",
+    "patient_id": "P000006",
+    "patient_name": "黄芳",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "硬膜外麻醉",
+        "scope": {
+          "method": "腰椎L2-3",
+          "duration_minutes": 111
+        },
+        "constraints": {
+          "emergency_conversion": true
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-03-30T15:43:32.877586",
+    "expiry_time": "2026-03-31T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-03-30T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-03-30T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "陈医生"
+  },
+  {
+    "form_id": "CF-ANES-0008",
+    "patient_id": "P000007",
+    "patient_name": "周军",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "全身麻醉",
+        "scope": {
+          "method": "气管插管",
+          "duration_minutes": 98
+        },
+        "constraints": {
+          "emergency_conversion": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-13T15:43:32.877586",
+    "expiry_time": "2026-04-14T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-13T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-04-13T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "陈医生"
+  },
+  {
+    "form_id": "CF-ANES-0009",
+    "patient_id": "P000008",
+    "patient_name": "陈秀英",
+    "form_type": "麻醉知情同意书",
+    "consent_items": [
+      {
+        "item_type": "麻醉",
+        "allowed_action": "神经阻滞麻醉",
+        "scope": {
+          "method": "臂丛神经",
+          "duration_minutes": 205
+        },
+        "constraints": {
+          "emergency_conversion": false
+        }
+      },
+      {
+        "item_type": "有创操作",
+        "allowed_action": "中心静脉穿刺置管",
+        "scope": {
+          "location": "锁骨下静脉",
+          "duration_hours": 24
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-17T15:43:32.877586",
+    "expiry_time": "2026-04-18T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-17T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "anesthesiologist",
+        "time": "2026-04-17T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "麻醉手术科",
+    "doctor_name": "赵医生"
+  },
+  {
+    "form_id": "CF-INVAS-0001",
+    "patient_id": "P000007",
+    "patient_name": "周军",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "胸腔穿刺",
+        "scope": {
+          "location": "胸腔",
+          "purpose": "治疗"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-11T15:43:32.877586",
+    "expiry_time": "2026-04-14T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-11T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-11T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "内科",
+    "doctor_name": "周医生"
+  },
+  {
+    "form_id": "CF-INVAS-0002",
+    "patient_id": "P000008",
+    "patient_name": "陈秀英",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔穿刺",
+        "scope": {
+          "location": "腹腔",
+          "purpose": "治疗"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-03-22T15:43:32.877586",
+    "expiry_time": "2026-03-25T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-03-22T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-03-22T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "内科",
+    "doctor_name": "郑医生"
+  },
+  {
+    "form_id": "CF-INVAS-0003",
+    "patient_id": "P000009",
+    "patient_name": "张磊",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "骨髓穿刺",
+        "scope": {
+          "location": "髂骨",
+          "purpose": "引流"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-10T15:43:32.877586",
+    "expiry_time": "2026-04-13T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-10T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-10T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肿瘤科",
+    "doctor_name": "周医生"
+  },
+  {
+    "form_id": "CF-INVAS-0004",
+    "patient_id": "P000010",
+    "patient_name": "杨敏",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腰椎穿刺",
+        "scope": {
+          "location": "腰椎L3-4",
+          "purpose": "诊断"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-03-26T15:43:32.877586",
+    "expiry_time": "2026-03-29T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-03-26T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-03-26T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "内科",
+    "doctor_name": "周医生"
+  },
+  {
+    "form_id": "CF-INVAS-0005",
+    "patient_id": "P000001",
+    "patient_name": "杨静",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "胸腔穿刺",
+        "scope": {
+          "location": "胸腔",
+          "purpose": "诊断"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-12T15:43:32.877586",
+    "expiry_time": "2026-04-15T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-12T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-12T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "血液科",
+    "doctor_name": "郑医生"
+  },
+  {
+    "form_id": "CF-INVAS-0006",
+    "patient_id": "P000002",
+    "patient_name": "张芳",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腹腔穿刺",
+        "scope": {
+          "location": "腹腔",
+          "purpose": "引流"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-06T15:43:32.877586",
+    "expiry_time": "2026-04-09T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-06T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-06T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肿瘤科",
+    "doctor_name": "郑医生"
+  },
+  {
+    "form_id": "CF-INVAS-0007",
+    "patient_id": "P000003",
+    "patient_name": "刘军",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "骨髓穿刺",
+        "scope": {
+          "location": "髂骨",
+          "purpose": "诊断"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-07T15:43:32.877586",
+    "expiry_time": "2026-04-10T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-07T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-07T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肿瘤科",
+    "doctor_name": "周医生"
+  },
+  {
+    "form_id": "CF-INVAS-0008",
+    "patient_id": "P000004",
+    "patient_name": "赵秀英",
+    "form_type": "有创操作知情同意书",
+    "consent_items": [
+      {
+        "item_type": "有创操作",
+        "allowed_action": "腰椎穿刺",
+        "scope": {
+          "location": "腰椎L3-4",
+          "purpose": "引流"
+        },
+        "constraints": {
+          "max_attempts": 2
+        }
+      },
+      {
+        "item_type": "麻醉",
+        "allowed_action": "局部麻醉",
+        "scope": {
+          "method": "利多卡因局部浸润"
+        },
+        "constraints": {}
+      }
+    ],
+    "effective_time": "2026-04-12T15:43:32.877586",
+    "expiry_time": "2026-04-15T15:43:32.877586",
+    "signatures": [
+      {
+        "type": "patient",
+        "time": "2026-04-12T15:43:32.877586",
+        "status": "signed"
+      },
+      {
+        "type": "doctor",
+        "time": "2026-04-12T15:43:32.877586",
+        "status": "signed"
+      }
+    ],
+    "department": "肿瘤科",
+    "doctor_name": "吴医生"
+  }
+]

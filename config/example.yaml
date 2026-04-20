@@ -1,0 +1,262 @@
+# 知情同意书合规检测系统 - 示例配置
+# 此文件展示所有可用配置项及典型配置场景
+
+# ============================================================
+# 基础配置
+# ============================================================
+version: "1.0.0"
+
+# ============================================================
+# 规则配置
+# ============================================================
+rules:
+  # 【规则1】操作范围违规检测
+  # 描述：检测医嘱操作是否超出同意书授权范围
+  # 适用场景：医务科日常检查、等级评审自查
+  - id: scope_violation
+    name: 操作范围违规
+    description: 医嘱操作超出同意书授权范围
+    enabled: true
+    severity: high
+    conditions:
+      checkScope: true
+      allowedActions:
+        - 手术
+        - 麻醉
+        - 有创操作
+        - 检查
+        - 治疗
+        - 用药
+        - 输血
+        - 特殊检查
+
+  # 【规则2】时间窗口违规检测
+  # 描述：检测医嘱时间是否超出同意书有效期
+  # 适用场景：急诊抢救后补办同意书、跨天医嘱
+  - id: time_window_violation
+    name: 时间窗口违规
+    description: 医嘱时间超出同意书有效期
+    enabled: true
+    severity: high
+    conditions:
+      checkTimeWindow: true
+      gracePeriodHours: 0  # 宽限期（小时），0表示不允许超时
+
+  # 【规则3】给药途径违规检测
+  # 描述：检测给药途径是否与同意书授权相符
+  # 适用场景：口服药物被开具为静脉注射
+  - id: route_violation
+    name: 给药途径违规
+    description: 给药途径与同意书授权不符
+    enabled: true
+    severity: medium
+    conditions:
+      checkRoute: true
+      allowedRoutes:
+        - 口服
+        - 静脉
+        - 肌肉
+        - 皮下
+        - 皮内
+        - 外用
+        - 吸入
+        - 雾化
+
+  # 【规则4】剂量违规检测
+  # 描述：检测用药剂量是否超出同意范围
+  # 适用场景：抗生素剂量超标、麻醉药物剂量超限
+  - id: dosage_violation
+    name: 剂量违规
+    description: 用药剂量超出同意范围
+    enabled: true
+    severity: medium
+    conditions:
+      checkDosage: true
+      tolerancePercent: 10  # 允许的剂量偏差百分比
+
+  # 【规则5】多份同意书矛盾检测
+  # 描述：检测同一患者多份同意书之间的授权冲突
+  # 适用场景：患者同时签署手术同意书和拒绝抢救声明
+  - id: multi_consent_conflict
+    name: 多份同意书矛盾
+    description: 同一患者多份同意书之间的授权冲突
+    enabled: true
+    severity: high
+    conditions:
+      checkConflict: true
+      conflictResolutionMode: strict  # strict=严格模式，lenient=宽松模式
+
+  # 【规则6】重复操作检测（示例：可按需启用）
+  # 描述：检测短期内是否有重复的有创操作
+  # 适用场景：防止重复检查、重复手术
+  - id: repeated_operation
+    name: 重复操作检测
+    description: 短期内重复进行相同操作
+    enabled: false  # 默认禁用
+    severity: low
+    conditions:
+      checkRepeat: true
+      minIntervalHours: 24  # 最小间隔时间
+
+# ============================================================
+# 严重程度阈值
+# ============================================================
+# 评分范围 0-100，用于自动计算违规严重程度
+severityThresholds:
+  high: 80    # >= 80 分为高危
+  medium: 50  # 50-79 分为中危
+  low: 20     # 20-49 分为低危
+  info: 0     # < 20 分为提示
+
+# ============================================================
+# 输出配置
+# ============================================================
+output:
+  type: html          # 输出格式：json | csv | html
+  path: ./output      # 输出目录
+  includeTimestamp: true  # 文件名是否包含时间戳
+  filenamePrefix: violation_report  # 文件名前缀
+
+  # HTML报告专用配置
+  html:
+    title: 知情同意书合规检测报告
+    showCharts: true
+    showTimeline: true
+    pageSize: A4  # A4 | Letter
+
+  # JSON报告专用配置
+  json:
+    prettyPrint: true  # 是否格式化输出
+    indent: 2         # 缩进空格数
+
+  # CSV报告专用配置
+  csv:
+    delimiter: ","    # 分隔符
+    includeHeaders: true  # 是否包含表头
+
+# ============================================================
+# Python 引擎配置
+# ============================================================
+pythonEngine:
+  path: ../src  # 相对于 src-ts 目录的路径
+  timeout: 30000  # 执行超时时间（毫秒）
+  maxMemory: 512   # 最大内存限制（MB）
+
+# ============================================================
+# 数据源配置
+# ============================================================
+dataSources:
+  # 同意书数据源
+  consent:
+    type: json        # json | yaml | csv | api
+    path: ../data/sample_consent_forms.json
+    encoding: utf-8
+
+  # 医嘱数据源
+  orders:
+    type: json
+    path: ../data/sample_orders.json
+    encoding: utf-8
+
+# ============================================================
+# 科室配置
+# ============================================================
+departments:
+  # 科室列表，用于分类统计
+  - name: 外科
+    code: SUR
+    priority: 1
+  - name: 内科
+    code: MED
+    priority: 2
+  - name: 妇产科
+    code: GYN
+    priority: 3
+  - name: 儿科
+    code: PED
+    priority: 4
+  - name: 急诊科
+    code: ER
+    priority: 5
+  - name: ICU
+    code: ICU
+    priority: 6
+  - name: 麻醉科
+    code: ANE
+    priority: 7
+  - name: 检验科
+    code: LAB
+    priority: 8
+  - name: 影像科
+    code: RAD
+    priority: 9
+  - name: 其他
+    code: OTH
+    priority: 99
+
+# ============================================================
+# 通知配置（预留）
+# ============================================================
+notifications:
+  enabled: false
+  channels:
+    - type: email
+      recipients:
+        - med@examplehospital.com
+    - type: webhook
+      url: http://internal-system/api/notify
+
+# ============================================================
+# 日志配置
+# ============================================================
+logging:
+  level: info        # debug | info | warn | error
+  format: "[{timestamp}] [{level}] {message}"
+  file:
+    enabled: false
+    path: ./logs/detector.log
+    maxSize: 10MB    # 单个日志文件最大大小
+    maxFiles: 5      # 保留的日志文件数量
+
+# ============================================================
+# 性能配置
+# ============================================================
+performance:
+  maxConcurrent: 10      # 最大并发处理数
+  batchSize: 100        # 批处理大小
+  cacheEnabled: true    # 是否启用缓存
+  cacheTTL: 3600        # 缓存过期时间（秒）
+
+# ============================================================
+# 自定义操作类型映射
+# ============================================================
+actionMapping:
+  # 医嘱操作类型 → 同意书操作类型 的映射关系
+  # 用于处理不同系统间操作名称不一致的问题
+  surgery:
+    - 手术
+    - 外科手术
+    - 介入手术
+    - 腔镜手术
+  anesthesia:
+    - 麻醉
+    - 全麻
+    - 局麻
+    - 硬膜外麻醉
+  procedure:
+    - 有创操作
+    - 穿刺
+    - 活检
+    - 内镜检查
+  medication:
+    - 用药
+    - 注射用药
+    - 静脉用药
+  blood:
+    - 输血
+    - 成分输血
+    - 全血输注
+  examination:
+    - 检查
+    - 特殊检查
+    - 影像检查

@@ -1,0 +1,39 @@
+{
+  "name": "consent-scope-violation-detector",
+  "version": "1.0.0",
+  "description": "知情同意书合规范围实时比对与矛盾检测系统",
+  "main": "dist/index.js",
+  "bin": {
+    "consent-detect": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "detect": "ts-node src/index.ts detect",
+    "report": "ts-node src/index.ts report",
+    "serve": "ts-node src/index.ts serve",
+    "validate": "ts-node src/index.ts validate",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "consent",
+    "medical",
+    "violation-detection",
+    "healthcare"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "fs-extra": "^11.3.4",
+    "js-yaml": "^4.1.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.6.0"
+  }
+}

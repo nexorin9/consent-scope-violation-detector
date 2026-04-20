@@ -1,0 +1,80 @@
+# 知情同意书合规检测系统 - 默认配置
+# Version 1.0.0
+
+version: "1.0.0"
+
+# 规则配置
+rules:
+  # 操作范围违规检测
+  - id: scope_violation
+    name: 操作范围违规
+    description: 医嘱操作超出同意书授权范围
+    enabled: true
+    severity: high
+    conditions:
+      checkScope: true
+      allowedActions:
+        - 手术
+        - 麻醉
+        - 有创操作
+        - 检查
+        - 治疗
+        - 用药
+
+  # 时间窗口违规检测
+  - id: time_window_violation
+    name: 时间窗口违规
+    description: 医嘱时间超出同意书有效期
+    enabled: true
+    severity: high
+    conditions:
+      checkTimeWindow: true
+      gracePeriodHours: 0
+
+  # 给药途径违规检测
+  - id: route_violation
+    name: 给药途径违规
+    description: 给药途径与同意书授权不符
+    enabled: true
+    severity: medium
+    conditions:
+      checkRoute: true
+
+  # 剂量违规检测
+  - id: dosage_violation
+    name: 剂量违规
+    description: 用药剂量超出同意范围
+    enabled: true
+    severity: medium
+    conditions:
+      checkDosage: true
+      tolerancePercent: 10
+
+  # 多份同意书矛盾检测
+  - id: multi_consent_conflict
+    name: 多份同意书矛盾
+    description: 同一患者多份同意书之间的授权冲突
+    enabled: true
+    severity: high
+    conditions:
+      checkConflict: true
+
+# 严重程度阈值 (0-100)
+severityThresholds:
+  high: 80
+  medium: 50
+  low: 20
+
+# 输出配置
+output:
+  type: html  # json | csv | html
+  path: ./output
+  includeTimestamp: true
+
+# Python 引擎配置
+pythonEngine:
+  path: ../src
+  timeout: 30000  # 30秒
+
+# 日志级别
+logLevel: info  # debug | info | warn | error
